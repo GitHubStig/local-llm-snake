@@ -23,6 +23,9 @@ board, and the step from Normal to Fast was much larger than the others. The
 presets now roughly halve at each step. Measurements made before this date at
 Fast or Turbo used the old ticks (findings.md).
 
+*Noted 2026-11-06.* A local model now keeps up with Turbo: `d1:2b-mlx-bf16`
+answers in about 70 ms (findings §23). The presets are unchanged.
+
 `Step` advances exactly one tick and is active only while paused.
 
 ## Alternatives considered

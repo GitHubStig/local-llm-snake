@@ -18,7 +18,9 @@ models and JEV can be compared on equal information
 
 Ollama's *decision* models (Ollama 0.35 and later, such as `tev1`, `nimble`,
 Cloudflare's `clef` and `clef-flash` from 0.35.1, and `nimble-v3`, `kev`,
-`strands-decider` and `laya` from 0.40.4)
+`strands-decider` and `laya` from 0.40.4, vLLM Semantic Router's `d3` from
+0.40.11, Liquid AI's `d1` 2b from 0.40.12, and AutoTrust's `autotrust-jev` from
+0.40.15, which despite its name is not JEV)
 are asked the same way JEV is: they are sent the board and the options, choose
 one, and return a probability for each
 ([ADR-0014](docs/adr/0014-decision-models-via-systemone.md)).
@@ -120,6 +122,10 @@ Measured on one Apple-silicon Mac; details in
   food against 45, and kev 4b 72 against 29; nimble v1 did best without it.
   Being careful cost every model food. A new model is worth measuring under
   each strategy.
+- **Two 2B decision models play well at the fastest speeds.** With Ollama
+  0.40.15, `d1:2b-mlx-bf16` answers in about 70 ms, the first model to keep up
+  with Turbo; `d3:2b-mxfp8`, at about 95 ms, plays Fast. Without a clock both
+  ate nearly as much as tev1 4b, but only when told to be greedy.
 - **The smallest decision models barely play.** strands-decider and laya
   mostly pick the same option whatever the board, and starve circling. The
   0.8B tev1 and kev do the same unless told to be greedy, and then eat 25–33

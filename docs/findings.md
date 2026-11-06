@@ -36,12 +36,17 @@ move from the same facts.
 | model | tag measured | food | alive | differs from code | median | other strategies | Ollama or date | source |
 |---|---|---|---|---|---|---|---|---|
 | code reference | — | 106 | 5/5 | — | — | — | — | §13 |
-| tev1 4b | bf16, greedy | 107 | 5/5 | 33% | 172 ms | balanced 100, 5/5; safe 83, 5/5 | 0.40.5 | §21, §20 |
+| tev1 4b | bf16, greedy | 107 | 5/5 | 33% | 171 ms | balanced 100, 5/5; safe 83, 5/5 | 0.40.15 | §22, §20 |
 | nimble 9b (v1) | bf16, balanced | 106 | 5/5 | — | 305 ms | greedy 98, 4/5; safe 88, 3/5 | 0.40.4 | §20 |
 | nimble-v3 9b | nvfp4, greedy | 110 | 5/5 | — | 334 ms | bf16 106, 4/5, 313 ms; balanced 45; safe 21 | 0.40.4 | §20 |
+| d3 9b | nvfp4, balanced | 106 | 5/5 | 25% | 349 ms | greedy 94, 3/5; safe 100, 5/5 | 0.40.15 | §23 |
+| autotrust-jev 9b | bf16, balanced | 105 | 5/5 | 26% | 279 ms | greedy 102, 2/5; safe 97, 5/5 | 0.40.15 | §22 |
 | kev 27b | nvfp4, greedy | 107 | 4/5 | 14% | 1,020 ms | balanced 101, 5/5; safe 82, 5/5 | 0.40.4 | §20 |
 | kev 9b | bf16, greedy | 87 | 3/5 | — | 304 ms | balanced 77, 5/5; safe 39, 4/5 | 0.40.4 | §20 |
 | kev 4b | bf16, greedy | 72 | 5/5 | — | — | balanced 29; safe 17 | 0.40.4 | §20 |
+| d3 2b | mxfp8, greedy | 98 | 5/5 | 34% | 97 ms | balanced 54, 5/5; safe 21, 4/5 | 0.40.15 | §23 |
+| d1 2b | bf16, greedy | 96 | 4/5 | 29% | 69 ms | balanced 54, 5/5; safe 35, 3/5 | 0.40.15 | §23 |
+| d3 4b | nvfp4, safe | 97 | 5/5 | 25% | 250 ms | greedy 87, 3/5; balanced 99, 2/5 | 0.40.15 | §23 |
 | clef-flash 9b | mxfp8, full request | 81 | 3/5 | 35% | 399 ms | bf16 65, 1/5, 326 ms | 0.40.0 | §19 |
 | clef 27b | Q4_K_M, full request | 70 | 3/5 | 52% | 1,792 ms | — | 0.35.1 | §18 |
 | tev1 0.8b | mxfp8, greedy | 33 | 5/5 | — | 43 ms | — | 0.40.4 | §20 |
@@ -67,13 +72,18 @@ circles (§16, §20), not reading speed.
 ### Real time
 
 `scripts/realtime.ts`, 3 seeds, 150-tick cap, at the fastest speed each model
-was found to keep up with, projection on. No model measured since §19 has been
-run in real time yet: nimble-v3, kev, d1 and d1-omni have no row.
+was found to keep up with, projection on. Of the models measured since §19, only
+autotrust-jev, d1 2b and d3 have been run in real time: nimble-v3, kev, d1 and d1-omni have no
+row.
 
 | model | tag measured | speed | food | alive | on time | Ollama or date | source |
 |---|---|---|---|---|---|---|---|
+| d1 2b | bf16, greedy | Turbo (100 ms) | 45 | 2/3 | 100% | 0.40.15 | §23 |
+| d3 2b | mxfp8, greedy | Fast (200 ms) | 43 | 3/3 | 100% | 0.40.15 | §23 |
 | tev1 4b | bf16, tight request | Fast (200 ms) | 47 | 3/3 | 100% | 0.40.0 | §19 |
 | nimble 9b (v1) | bf16, full request | Normal (400 ms) | 50 | 3/3 | 100% | 0.40.0 | §19 |
+| d3 9b | nvfp4, balanced | Normal | 51 | 3/3 | 100% | 0.40.15 | §23 |
+| autotrust-jev 9b | bf16, balanced | Normal | 50 | 3/3 | 100% | 0.40.15 | §22 |
 | clef-flash 9b | bf16, full request | Normal | 28 | 3/3 | 100% | 0.40.0 | §19 |
 | gemma-4-26B-A4B heretic | Q4_K_M | Slow (1,000 ms) | 50 | 3/3 | 100% | 0.35.0 | §17 |
 | muse-glimmer:30b | | Slow | 23 | 1/3 | 95% | 2026-09-23 | §14 |
@@ -83,8 +93,10 @@ run in real time yet: nimble-v3, kev, d1 and d1-omni have no row.
 | llama3:latest | | Normal | 6 | 2/3 | 100% | 2026-09-23 | §14 |
 | Apple Foundation Models | `fm serve` | Normal | 1 | 0/3 | 90% | — | §14 |
 
-No model keeps up with Turbo (100 ms). tev1 4b at bf16 is the fastest that
-plays well, at about 150–170 ms.
+d1 2b at bf16 is the only model that keeps up with Turbo (100 ms), at about
+70 ms (§23); until 2026-11-06 none did. d3 2b, at about 95 ms, keeps up with
+Fast. Of the models that play best without a clock, tev1 4b is the fastest, at
+about 170 ms.
 
 ---
 
@@ -1230,3 +1242,100 @@ starved.
 - **0.40.6 left d1 and tev1 unchanged.** Under greedy, d1 played the same games
   as on 0.40.5 (7 food, 155 ms) and tev1 4b at bf16 the same (107 food, 5/5,
   172 ms).
+
+## 22. AutoTrust's autotrust-jev, Ollama 0.40.15
+
+Measured **2026-11-06** with **Ollama 0.40.15** on the same M5 Pro, the GPU
+idle. `scripts/eval-prompt.ts`, 5 seeds × 200 ticks, the same seeds as §13
+onwards, through `/v1/systemone`.
+
+`autotrust-jev` is AutoTrust's decision model family, added in 0.40.15 for
+Apple silicon only. The 9b measured here is Qwen3.5-9B with a decision head
+(`ollama show`: architecture `qwen3_5_text`, 9.0B parameters, renderer
+`autotrust-decision`, capability `decision` only, requires 0.40.15). The
+library also has a 27b-vl and a 35b, both reading images. The 9b comes as
+`9b-mlx-bf16` (18 GB), `9b-mxfp8` (11 GB, also `9b` and `latest`) and
+`9b-nvfp4` (8 GB). Only bf16 was measured, as the fastest format in §19.
+AutoTrust reports an AUROC of 0.996 on its own held-out set; that figure was not
+checked here.
+
+**Despite its name, it is not the JEV this project compares against.**
+AutoTrust's model card lists the hosted model, TypeSafe Jev 1.13, separately,
+as reached only through an API. The JEV provider is still waiting on access
+(open threads).
+
+| | strategy | ticks survived | food | alive | into dead end | passed food | differs from code | median |
+|---|---|---|---|---|---|---|---|---|
+| autotrust-jev 9b bf16 | greedy | 188, 187, 200, 158, 200 | 102 | 2/5 | 0% | 0% | 23% | 283 ms |
+| | balanced | 200 ×5 | 105 | 5/5 | 0% | 0% | 26% | 279 ms |
+| | safe | 200 ×5 | 97 | 5/5 | 0% | 0% | 36% | 287 ms |
+| tev1 4b bf16 | greedy | 200 ×5 | 107 | 5/5 | 0% | 0% | 33% | 171 ms |
+
+The three games lost under greedy all ended in crashes; none starved.
+
+`scripts/realtime.ts`, `balanced`, Normal (400 ms), 3 seeds, 150-tick cap:
+50 food, 3 of 3 alive, 100% on time, with projection off and on alike. At this
+speed no answer arrived late enough for projection to act.
+
+- **It plays about as well as nimble v1 and tev1 4b**, under `balanced` rather
+  than the default `greedy`, which cost it three crashes. That supports keeping
+  the strategy a setting measured for each model (§20).
+- **It is as slow as the other 9b models** (about 280 ms), so it needs the
+  Normal tick, where it equals nimble v1's 50 food (§19). tev1 4b was the
+  fastest model that played well, until d1 2b and d3 2b (§23).
+- **0.40.15 left tev1 unchanged.** tev1 4b at bf16 played the same games as on
+  0.40.5 and 0.40.6 (107 food, 5/5, 33% differs, 171 ms), so the releases from
+  0.40.7 to 0.40.15 changed nothing measurable here.
+
+## 23. d1 2b and d3, Ollama 0.40.15
+
+Measured **2026-11-06** with **Ollama 0.40.15**, the same way as §22.
+
+`d1:2b` is Liquid AI's second d1, built on LFM3 (0.40.12): architecture
+`lfm3_vl`, 1.9B parameters, capabilities `decision` and `vision`. Unlike d1 3b
+(§21) it has MLX builds; `2b-mlx-bf16` (3.9 GB, the same file as `2b`) was
+measured. `d3` is vLLM Semantic Router's decision family (0.40.11, requiring
+0.40.9): architecture `qwen3_5`, `decision` and `vision`, in 2b, 4b, 9b and 27b.
+It has no bf16 build, so the MLX builds were measured: `2b-mxfp8` (3.1 GB, the
+only MLX tag at 2b), and `4b-nvfp4` (4.0 GB) and `9b-nvfp4` (7.7 GB), nvfp4
+being slightly faster than mxfp8 in §19. The d3 builds set `num_ctx` to 262,144.
+
+| | strategy | ticks survived | food | alive | differs from code | median | deaths |
+|---|---|---|---|---|---|---|---|
+| d1 2b bf16 | greedy | 93, 200, 200, 200, 200 | 96 | 4/5 | 29% | 69 ms | 1 crashed |
+| | balanced | 200 ×5 | 54 | 5/5 | 61% | 66 ms | — |
+| | safe | 200, 200, 200, 130, 162 | 35 | 3/5 | 67% | 68 ms | 2 starved |
+| d3 2b mxfp8 | greedy | 200 ×5 | 98 | 5/5 | 34% | 97 ms | — |
+| | balanced | 200 ×5 | 54 | 5/5 | 42% | 94 ms | — |
+| | safe | 200, 200, 164, 200, 200 | 21 | 4/5 | 55% | 95 ms | 1 starved |
+| d3 4b nvfp4 | greedy | 200, 82, 200, 120, 200 | 87 | 3/5 | 20% | 248 ms | 2 crashed |
+| | balanced | 200, 200, 200, 122, 199 | 99 | 2/5 | 21% | 230 ms | 3 crashed |
+| | safe | 200 ×5 | 97 | 5/5 | 25% | 250 ms | — |
+| d3 9b nvfp4 | greedy | 170, 200, 200, 118, 200 | 94 | 3/5 | 22% | 389 ms | 2 crashed |
+| | balanced | 200 ×5 | 106 | 5/5 | 25% | 349 ms | — |
+| | safe | 200 ×5 | 100 | 5/5 | 27% | 390 ms | — |
+
+No run chose a dead end with a way out or passed up food it could safely eat.
+
+`scripts/realtime.ts`, 3 seeds, 150-tick cap, projection off and on:
+
+| | strategy | speed | food | alive | on time | notes |
+|---|---|---|---|---|---|---|
+| d1 2b bf16 | greedy | Turbo (100 ms) | 45 | 2/3 | 100% | the same games at Fast, and with projection off |
+| d3 2b mxfp8 | greedy | Turbo | 4 off, 8 on | 0/3 off, 1/3 on | 4% off, 99% on | 26 answers timed out without projection |
+| | greedy | Fast (200 ms) | 43 | 3/3 | 100% | |
+| d3 9b nvfp4 | balanced | Normal (400 ms) | 51 | 3/3 | 100% | 3 timed out without projection, none with it |
+
+- **d1 2b is the first model to keep up with Turbo.** It answered every tick on
+  time, and its one loss, at tick 93, is the crash it also makes without a clock,
+  so it was a bad move, not a late one. Its 69 ms medians are real reading speed,
+  not the cache hits of a circling snake (§20): it ate 96 food.
+- **d3 2b plays nearly as well as tev1 4b at under 100 ms**, but that is right at
+  Turbo's tick: without projection most answers were late. It keeps up with Fast.
+- **The small models need greedy.** Under balanced and safe, d1 2b and d3 2b
+  eat half as much or less, and under safe they start to starve, like the small
+  models in §20.
+- **d3 9b plays like nimble v1 and autotrust-jev 9b** (106 food under balanced,
+  51 in real time at Normal), slightly slower than both.
+- **d3 4b is not better than d3 2b** at any strategy that keeps it alive, at
+  2.5 times the latency.
