@@ -65,7 +65,7 @@ the advertised context. Both are needed because the advertised figure cannot be
 trusted — see below.
 
 **The browser talks to Ollama directly. `fm serve` goes through a dev-server
-proxy** (`/fm` -> `127.0.0.1:1976`), because it rejects any request whose
+proxy** (`/fm` -> `127.0.0.1:1976`, set up in `dev/fm-serve.ts`), because it rejects any request whose
 `Sec-Fetch-Site` is `same-site` or `cross-site` — which every browser sends on a
 cross-origin fetch — and has no flag to change it. The proxy makes the
 browser's request `same-origin`, which it accepts.
@@ -92,6 +92,10 @@ recommended before measurement. Rendered unnecessary: with a real
 `Access-Control-Allow-Origin` on stock config, and `fm serve` does too. Note
 Ollama's own FAQ is incomplete here, claiming only `127.0.0.1` and `0.0.0.0`
 are default-allowed when `localhost` on any port and scheme also is.
+
+*Corrected 2026-11-06:* this held for Ollama only. `fm serve` rejects the
+browser's cross-origin requests, so the dev-server proxy was adopted for it
+(see the Decision).
 
 **`deno desktop`**, to escape CORS and use native bindings instead of HTTP.
 Investigated and rejected on two grounds. The premise is false: the page runs
@@ -200,7 +204,10 @@ would run a decision first, or load the model if it were not loaded.
   offline state. `GET /health` is the probe and is not origin-gated.
 - `fm`'s origin allowlist is hardcoded to `localhost` / `127.0.0.1` / `[::1]`
   with no flag, so serving the app from a LAN IP or IPv6 literal breaks it
-  unfixably. That is the case the unused proxy config exists for.
+  unfixably. *Corrected 2026-11-06:* this bullet said that case is what an
+  "unused" proxy config was for. The proxy is used for every `fm serve` request
+  (see the Decision); whether it also helps when the app is served from a LAN IP
+  has not been tested.
 - Adding JEV is a `providers.json` entry plus one adapter.
 - Heuristic tiers will occasionally misjudge someone's model. Acceptable as
   advisory labels with a stated reason; unacceptable as gates.
