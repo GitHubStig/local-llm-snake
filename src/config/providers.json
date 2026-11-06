@@ -5,13 +5,15 @@
       "label": "Ollama",
       "baseUrl": "http://localhost:11434",
       "api": "ollama",
-      "defaultModel": "tev1:latest"
+      "defaultModel": "tev1:latest",
+      "startHint": "Start the Ollama app"
     },
     {
       "id": "apple",
       "label": "Apple Foundation Models",
       "baseUrl": "/fm",
-      "api": "openai"
+      "api": "openai",
+      "startHint": "Run fm serve in a terminal"
     }
   ],
   "modelAdvice": [

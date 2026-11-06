@@ -7,7 +7,19 @@ import { useGame } from "../useGame.ts";
 import { useProviders, type Entry } from "../useProviders.ts";
 
 const { driver, selected, setDriver, setModel } = useGame();
-const { entries, loading, refresh } = useProviders();
+const { configs, entries, online, loading, refresh } = useProviders();
+
+/** What a rescan checks, and which providers the last scan found offline. */
+const rescanTitle = computed(() => {
+  if (loading.value) return "Scanning for models…";
+  const lines = [`Rescan ${configs.map((c) => c.label).join(" and ")} for models.`];
+  for (const c of configs) {
+    if (online.value[c.id] === false) {
+      lines.push(`${c.label} is offline.${c.startHint ? ` ${c.startHint} to use it.` : ""}`);
+    }
+  }
+  return lines.join("\n");
+});
 
 onMounted(refresh);
 
@@ -83,7 +95,7 @@ const current = computed(() =>
         class="field grid h-9 w-9 place-items-center"
         :class="loading ? 'text-muted' : 'hover:text-accent'"
         :disabled="loading"
-        title="Rescan for models"
+        :title="rescanTitle"
         @click="refresh()"
       >
         <Icon name="restart" :label="loading ? 'Scanning for models' : 'Rescan for models'" />

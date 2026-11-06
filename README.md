@@ -178,6 +178,7 @@ results are not, since they depend on how long each answer happens to take.
 | `src/prompts/jev-decision.json` | The instructions, legend and strategies sent to decision models |
 | `src/config/providers.json` | Providers, the default model and the rules behind each model's label |
 | `src/ui/` | The Vue app |
+| `dev/fm-serve.ts` | The dev-server proxy to `fm serve` at `/fm`, and its offline message |
 | `tests/` | `node:test` suites |
 | `scripts/` | Screenshots and measurement |
 | `docs/` | Decisions, measurements and terms |

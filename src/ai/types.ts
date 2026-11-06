@@ -98,6 +98,8 @@ export type ProviderConfig = {
   api: "ollama" | "openai";
   /** Listed first in the driver dropdown and used by the scripts. */
   defaultModel?: string;
+  /** How to start the provider, shown when a scan finds it offline. */
+  startHint?: string;
 };
 
 export type AdviceRule = {
