@@ -160,3 +160,18 @@ were held back:
 printed a summary line; an empty `npm run lint` with exit status 0 is a pass.
 Playwright 1.64 needs its own browser build: run `npx playwright install
 chromium` once before `npm run shoot`.
+
+## Amendment, 2026-12-04: dependencies updated
+
+Every dependency moved to its latest release, still pinned exactly: `vite`
+8.4.1, `vue` 3.5.47, `@vitejs/plugin-vue` 6.1.1, `vue-tsc` 3.3.14,
+`@vueuse/core` 15.1.0, `tailwindcss` and `@tailwindcss/vite` 4.3.5, `oxlint`
+1.96.0, `prettier` 3.10.2, `playwright` 1.65.2. `@types/node` moved within 24.x
+to 24.19.4. The two holds from the previous amendment stand:
+
+- **`typescript` stays at 6.0.3.** `vue-tsc` 3.3.14 still fails at start-up
+  under TypeScript 7.0.2 with the same `ERR_PACKAGE_PATH_NOT_EXPORTED` error.
+- **`@types/node` stays on 24.x**, for the reason given above.
+
+Playwright 1.65 needs its own browser build: run `npx playwright install
+chromium` once before `npm run shoot`.
