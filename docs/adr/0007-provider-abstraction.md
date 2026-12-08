@@ -88,7 +88,7 @@ once a model has actually run, and those measurements persist.
 
 **A Vite dev-server proxy**, then **a small Deno server**. Both were
 recommended before measurement. Rendered unnecessary: with a real
-`Origin: http://localhost:5173` header, Ollama returns
+`Origin: http://localhost:5175` header, Ollama returns
 `Access-Control-Allow-Origin` on stock config, and `fm serve` does too. Note
 Ollama's own FAQ is incomplete here, claiming only `127.0.0.1` and `0.0.0.0`
 are default-allowed when `localhost` on any port and scheme also is.

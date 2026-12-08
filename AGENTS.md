@@ -31,6 +31,13 @@ npm run fmt:check
 **Verify UI changes by looking at them** — `npm run shoot`, or a Playwright
 probe measuring the element in question — not by reading the emitted CSS. Two
 layout bugs in this project were invisible in the CSS and obvious on screen.
+The dev server (`npm run dev`) is at <http://localhost:5175>, a fixed port set
+in `vite.config.ts`.
+
+**Stop only what you started, by process ID.** Note the PID of each server or
+browser you start and `kill` that PID. Never `pkill -f` or `killall` by name:
+other projects' dev servers run the same Vite path, and a pattern stops them
+too.
 
 ## Rules that bite
 

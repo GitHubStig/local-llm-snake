@@ -193,9 +193,10 @@ stated axes made `north` correct.
 
 ## 7. Provider reachability
 
-Ollama 0.34.2 is reachable from a browser page on `localhost:5173` on stock
-configuration; its default origin list also allows `localhost` on any port and
-scheme, though its FAQ says otherwise, and does not allow `[::1]`.
+Ollama is reachable from a browser page on `localhost:5175` on stock
+configuration (measured on 0.34.2, rechecked on 0.40.21 on 2026-12-08); its
+default origin list also allows `localhost` on any port and scheme, though its
+FAQ says otherwise, and does not allow `[::1]`.
 
 **`fm serve` is not reachable from any browser page.** Its origin list is
 hardcoded, and it also checks `Sec-Fetch-Site`, which browsers always send on a

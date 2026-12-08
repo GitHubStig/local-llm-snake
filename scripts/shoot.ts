@@ -7,7 +7,7 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 
-const url = process.argv[2] ?? "http://localhost:5173/";
+const url = process.argv[2] ?? "http://localhost:5175/";
 const out = "screenshots";
 
 const SHOTS = [

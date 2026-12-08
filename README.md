@@ -50,7 +50,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Open <http://localhost:5175>.
 
 Ollama is found automatically at `localhost:11434`, and every model it has is
 listed in the **Driver** dropdown. To use Apple's model as well, start its
